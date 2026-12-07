@@ -1,0 +1,13 @@
+# 登录态 / 凭证 —— 绝对不能提交
+.profile/
+
+# 个人答案与临时产物
+answers.json
+*.bak
+*.shot.png
+*.png.tmp
+.tmp-exp/
+exp-run/
+evidence/
+__pycache__/
+*.pyc

@@ -1,0 +1,67 @@
+{
+  "experiment": "数据擦除原理验证（安全子集）",
+  "needsBrowser": false,
+  "meta": {
+    "school": "（你的学校与学院）",
+    "docTitle": "实验报告",
+    "course": "数据安全",
+    "teacher": "（指导教师）",
+    "student": "（你的姓名）",
+    "studentId": "（你的学号）",
+    "date": "2026-11-29",
+    "place": "（实验地点）",
+    "title": "数据擦除原理验证：覆写后文件内容不可恢复",
+    "purpose": "1. 理解逻辑删除与物理擦除的区别；\n2. 掌握 Windows 自带 cipher 工具的能力边界；\n3. 验证「多次覆写使原内容无法从文件本身恢复」这一基本原理。",
+    "platform": "操作系统：Windows 11\n命令行：cmd.exe（UTF-8 代码页）\n辅助工具：certutil（系统自带，用于计算哈希）、Python 3.x",
+    "content": "构造一个含标记文本的测试文件，记录其 SHA256；用随机字节对其完整覆写；再次计算哈希并与覆写前对比，验证内容已不可还原。\n\n说明：本实验仅对自建测试文件操作，未对磁盘空闲区或真实存储介质执行擦除，避免不可逆影响。",
+    "analysis": "覆写前哈希与覆写后哈希完全不同，且文件长度不变，说明文件数据区已被新内容替换。由于原字节被覆盖，仅凭该文件无法还原原始文本——这是软件层面擦除的基本原理。\n\n需要说明其局限：覆写只能作用于文件当前占用的逻辑块；若存储介质存在磨损均衡（SSD）或坏块重映射，物理上可能仍残留旧数据，因此高安全场景需依赖 ATA Secure Erase 或物理销毁。",
+    "conclusion": "实验验证了覆写擦除的有效性：同一路径、同一长度，覆写后哈希不可逆改变，原内容无法从文件读取。同时也确认了软件擦除的边界——它保证「逻辑上不可读」，不保证「物理上无残留」。"
+  },
+  "steps": [
+    {
+      "id": "01_cipher_help",
+      "title": "确认 cipher 工具可用",
+      "run": "cipher /?",
+      "assert": { "stdoutMatch": "CIPHER" },
+      "capture": "text",
+      "note": "cipher 是 Windows 自带命令，用于显示或更改 NTFS 分区上的加密，其 /w 参数可擦除空闲空间。注意：帮助类命令（xxx /?）常返回退出码 1，不能拿 exitCode 当判据。"
+    },
+    {
+      "id": "02_create_file",
+      "title": "创建含标记文本的测试文件",
+      "run": "echo SECRET-PAYLOAD-2026-THIS-MUST-VANISH > wipe_test.txt && type wipe_test.txt",
+      "assert": { "exitCode": 0, "stdoutMatch": "SECRET-PAYLOAD" },
+      "capture": "text"
+    },
+    {
+      "id": "03_hash_before",
+      "title": "记录覆写前的 SHA256",
+      "run": "certutil -hashfile wipe_test.txt SHA256",
+      "assert": { "exitCode": 0, "stdoutMatch": "[0-9a-f]{64}" },
+      "capture": "text",
+      "note": "哈希作为内容指纹，覆写前后对比即可证明数据区已被替换。"
+    },
+    {
+      "id": "04_overwrite",
+      "title": "用随机字节完整覆写文件",
+      "run": "py -c \"import os;p='wipe_test.txt';n=os.path.getsize(p);f=open(p,'r+b');f.write(os.urandom(n));f.close();print('overwritten',n,'bytes')\"",
+      "assert": { "exitCode": 0, "stdoutMatch": "overwritten" },
+      "capture": "text",
+      "note": "保持文件长度不变，仅替换数据区内容，模拟擦除工具的单次覆写。"
+    },
+    {
+      "id": "05_hash_after",
+      "title": "记录覆写后的 SHA256 并对比",
+      "run": "certutil -hashfile wipe_test.txt SHA256",
+      "assert": { "exitCode": 0, "stdoutMatch": "[0-9a-f]{64}" },
+      "capture": "text"
+    },
+    {
+      "id": "06_cleanup",
+      "title": "清理测试文件",
+      "run": "del wipe_test.txt && if exist wipe_test.txt (echo STILL_EXISTS) else (echo CLEANED)",
+      "assert": { "exitCode": 0, "stdoutMatch": "CLEANED" },
+      "capture": "text"
+    }
+  ]
+}

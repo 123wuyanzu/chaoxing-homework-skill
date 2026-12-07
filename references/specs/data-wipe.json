@@ -1,0 +1,101 @@
+{
+  "experiment": "数据安全擦除与销毁验证实践",
+  "source": "学习通 AI 实践任务《实验名称：数据安全擦除与销毁验证实践》实验环境章节",
+  "checks": [
+    {
+      "id": "usb",
+      "name": "U 盘（容量 8GB 以上）",
+      "kind": "removable",
+      "level": "required",
+      "note": "硬件依赖，无软件替代。缺失则 U 盘擦除环节无法完成",
+      "alternative": null
+    },
+    {
+      "id": "python",
+      "name": "Python 3.8+",
+      "kind": "python",
+      "minVersion": "3.8",
+      "level": "required",
+      "winget": "Python.Python.3.12"
+    },
+    {
+      "id": "pywin32",
+      "name": "pywin32（win32com）",
+      "kind": "py_module",
+      "module": "win32com",
+      "level": "required",
+      "note": "实验文档明确要求 Python 含 pywin32 库",
+      "alternative": "py -m pip install pywin32"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL Server 8.0",
+      "kind": "app",
+      "match": "MySQL Server",
+      "level": "required",
+      "winget": "Oracle.MySQL",
+      "note": "只匹配服务端；仅装 Workbench 客户端不算",
+      "alternative": "没有服务端时可用 mysql 命令行客户端连远程实例，但需教师同意"
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher（Windows 自带）",
+      "kind": "builtin",
+      "bin": "cipher",
+      "level": "required",
+      "note": "系统自带，正常不会缺失"
+    },
+    {
+      "id": "recuva",
+      "name": "Recuva 1.53",
+      "kind": "app",
+      "match": "Recuva",
+      "level": "optional",
+      "winget": "Piriform.Recuva",
+      "alternative": "photorec / testdisk（开源，命令行可留证）：winget install CGSecurity.TestDisk"
+    },
+    {
+      "id": "easyrecovery",
+      "name": "EasyRecovery 15",
+      "kind": "app",
+      "match": "EasyRecovery",
+      "level": "optional",
+      "note": "商用软件，不建议为此安装",
+      "alternative": "photorec / testdisk 功能等价"
+    },
+    {
+      "id": "diskgenius",
+      "name": "DiskGenius",
+      "kind": "app",
+      "match": "DiskGenius",
+      "level": "optional",
+      "alternative": "扇区级操作改用 diskpart + PowerShell Format-Volume，命令可复现可留证"
+    },
+    {
+      "id": "navicat",
+      "name": "Navicat Premium 15",
+      "kind": "app",
+      "match": "Navicat",
+      "level": "optional",
+      "note": "商用软件，不建议为此安装",
+      "alternative": "mysql 命令行客户端，输出可直接粘贴进报告，比 GUI 更适合留证"
+    },
+    {
+      "id": "notepadpp",
+      "name": "Notepad++",
+      "kind": "app",
+      "match": "Notepad\\+\\+",
+      "level": "skippable",
+      "winget": "Notepad++.Notepad++",
+      "alternative": "任意文本编辑器（VSCode / 系统记事本）均可"
+    },
+    {
+      "id": "xshell",
+      "name": "Xshell 7",
+      "kind": "app",
+      "match": "Xshell",
+      "level": "skippable",
+      "alternative": "Windows 10+ 自带 ssh 命令"
+    }
+  ]
+}
