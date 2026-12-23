@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "页面脚本注入器",
+  "version": "1.0.1",
+  "description": "在当前标签页的主世界执行自定义 JavaScript，支持 iframe，用于学习通作业页批量操作。",
+  "permissions": ["scripting", "activeTab", "storage", "clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "页面脚本注入器"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "打开脚本注入器"
+    }
+  }
+}
