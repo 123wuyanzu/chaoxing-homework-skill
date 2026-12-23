@@ -91,7 +91,7 @@ async function run() {
       const body = r.error ? ('注入失败: ' + r.error.message) : (r.result === undefined ? '(无返回值)' : r.result);
       return tag + ' ' + body;
     });
-    const text = lines.join('\n');
+    const text = lines.join('\n\n');
     outEl.textContent = text || '没有收到返回结果';
     statusEl.textContent = '完成（' + (results || []).length + ' 个执行上下文）';
     // 自动把完整结果复制到剪贴板，方便外部工具读取超长输出
